@@ -1,0 +1,2 @@
+
+2019-11-25 Support for quality flags in time series. Ontology defines flag values that stand for "good" values of variables, and links flag columns with their respective variable columns. The quality-flag logic is encapsulated in `npm` package `icos-cp-backend`, starting from version `0.4.1`.
