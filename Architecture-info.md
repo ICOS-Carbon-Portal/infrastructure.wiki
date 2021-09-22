@@ -1,5 +1,13 @@
 ## Data object metadata
 
+### Data object definition
+
+![Data object](https://raw.githubusercontent.com/ICOS-Carbon-Portal/meta/master/docs/dataObject.svg)
+
+### Basic metadata
+
+![Data object basic meta](https://raw.githubusercontent.com/ICOS-Carbon-Portal/meta/master/docs/dataObjectBasicMeta.svg)
+
 ### Provenance
 
 ![PROV-O for ICOS](https://raw.githubusercontent.com/ICOS-Carbon-Portal/meta/master/docs/dataObjProvenance.svg)
@@ -14,7 +22,7 @@
 
 ## Metadata server services
 
-![Metadata server](https://raw.githubusercontent.com/ICOS-Carbon-Portal/meta/master/docs/metaservices.svg)
+![Metadata server](https://static.icos-cp.eu/share/slides/architecture/metaservices.png)
 
 ### Metadata flow and ingestion
 
@@ -23,3 +31,4 @@
 ## Portal usage and object downloads logging
 
 ![Usage logging architecture](https://raw.githubusercontent.com/wiki/ICOS-Carbon-Portal/infrastructure/usageLogging.svg)
+
