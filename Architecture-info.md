@@ -24,11 +24,11 @@
 
 ### Metadata server services
 
-![Metadata server](https://static.icos-cp.eu/share/slides/architecture/metaservices.png)
+![Metadata server](https://static.icos-cp.eu/share/slides/architecture/metaservices.png?)
 
 ### Data server services
 
-![Data server](https://static.icos-cp.eu/share/slides/architecture/dataServices.png)
+![Data server](https://static.icos-cp.eu/share/slides/architecture/dataServices.png?)
 
 ### Data upload process
 
