@@ -1,3 +1,23 @@
+## Principles and requirements
+
+Requirements formulated (mostly) during the concept stage (before 2015):
+
+- traceability of data products to raw data
+- data are stored (backed up to) in external trusted repository
+- "online data shop" concept: searching for data, previewing, adding to "data cart", downloading
+- CP should provide single sign-on functionality for all the web services
+- all the services should be useable by machines as well as human users
+
+Design choices that emerged during implementation (by 2016):
+
+- data objects are immutable, their identifiers are based on content and permit integrity control by design
+- RDF stack chosen for metadata, due to its purpose of representing machine-interpretable knowledge on the Web
+- all the metadata changes are logged as RDF statement assertions/retractions
+- the APIs are built on HTTP
+- write operations during data upload are idempotent (can be repeated without extra effects)
+- operations on data during upload are parallelized by cloning the data stream and sending it to several targets (file storage, parsing/ingestion, backup in a remote repository, integrity control, byte count), and upload succeeds only if all the operations succeed
+- authorization is handled individually by each service, authentication is handled centrally by a dedicated service
+
 ## Data object metadata
 
 ### Data object definition
@@ -38,7 +58,7 @@
 
 ![Intra-ICOS metadata flow](https://raw.githubusercontent.com/ICOS-Carbon-Portal/meta/master/docs/metaFlow.svg)
 
-### Portal usage and object downloads logging
+### Logging of data object downloads and portal usage
 
 ![Usage logging architecture](https://raw.githubusercontent.com/wiki/ICOS-Carbon-Portal/infrastructure/usageLogging.svg)
 
