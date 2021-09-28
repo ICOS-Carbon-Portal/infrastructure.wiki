@@ -1,12 +1,14 @@
-## Principles and requirements
+## Requirements, design principles, technology choices
 
 Requirements formulated (mostly) during the concept stage (before 2015):
 
-- traceability of data products to raw data
-- data are stored (backed up to) in external trusted repository
+- tampering-resistant traceability of data products to raw data
+- long-term preservation: data are stored (backed up to) in external trusted repository
 - "online data shop" concept: searching for data, previewing, adding to "data cart", downloading
-- CP should provide single sign-on functionality for all the web services
-- all the services should be useable by machines as well as human users
+- the data files must be citeable
+- data downloads and citations should be counted
+- the Web services should be useable by machines as well as human users
+- CP should provide single sign-on functionality for all the Web services
 
 Design choices that emerged during implementation (by 2016):
 
@@ -17,6 +19,19 @@ Design choices that emerged during implementation (by 2016):
 - write operations during data upload are idempotent (can be repeated without extra effects)
 - operations on data during upload are parallelized by cloning the data stream and sending it to several targets (file storage, parsing/ingestion, backup in a remote repository, integrity control, byte count), and upload succeeds only if all the operations succeed
 - authorization is handled individually by each service, authentication is handled centrally by a dedicated service
+
+Technology choices
+
+- back end: JVM + Scala
+- HTTP: reverse-proxy: NGINX; middleware, data streaming: Akka
+- RDF/SPARQL: RDF4J + custom-built index to speed up specific SPARQL patterns
+- databases: PostgreSQL for RDF changelogs, data download logs; MongoDB for user profiles, Web service usage logs
+- front end: Typescript, ScalaJS, Javascript, ReactJS/Redux
+- build tools, back end: SBT, front end: Gulp, Webpack
+- deployment automation: Ansible, SBT plugins
+- server OS: Ubuntu Linux, containerization: Docker, LXD
+- Jupyter notebooks, Python utility library for ICOS (meta-)data access
+
 
 ## Data object metadata
 
