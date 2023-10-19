@@ -2,7 +2,7 @@
 
 It is not possible to restore backups automatically on staging because the VM doesn't have permission to access the backup servers.
 
-What you need to do instead is to manually create a database dump, push it to the staging VM, and from there run a command to restore it into the running docker container. This is similar to how the manual backup restoration is done locally, but with the extra step of pushing the backup to the staging VM.
+What you need to do instead is to manually create a database dump, push it to the staging VM, and from there run a command to restore it into the running docker container. This is similar to how the manual backup restoration is done locally, as described in https://github.com/ICOS-Carbon-Portal/infrastructure#manual-setup, but with the extra step of pushing the backup to the staging VM.
 
 ### On fsicos2:
 
